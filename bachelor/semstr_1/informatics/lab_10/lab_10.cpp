@@ -8,11 +8,10 @@ string randomString(int low, int high)
     static mt19937 gen(random_device{}());
     uniform_int_distribution<int> dist(low, high);
     uniform_int_distribution<int> distalp(0, 25);          // индексы 0..25
-    static const string alphabet = "QWERTYUIOPASDFGHJKLZXCVBNM";
+    static const string alphabet = "QWERTYUIOPASDFGHJKLZXCVBNM"; //НЕ МЕНЯТЬ!!!!!
 
     int len = dist(gen);
     string s;
-    s.reserve(len);
     for (int i = 0; i < len; ++i)
         s += alphabet[distalp(gen)];
     return s;

@@ -59,11 +59,8 @@ void print_list(point *first)
 
 point* delete_el(point *first, int index)
 {
-    if (!first || index < 0) 
-        return first;
-
     point *p = first;
-    while (p && index > 0) 
+    while (index > 0) 
     { 
         p = p->next;
         --index;
@@ -155,6 +152,7 @@ point* recover_list(string filename)
         else      first = p;
         tail = p;
     }
+    cout << "Список восстановлен!!!" << endl;
     return first;
 }
 
