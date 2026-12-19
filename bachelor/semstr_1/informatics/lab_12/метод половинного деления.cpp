@@ -3,9 +3,7 @@
 using namespace std;
 
 double f(double x){
-    double e = 2.71828;
     return exp(x) -  exp(-x) - 2;
-    // return pow(e,x) - pow(e,x*-1) - 2;
 }
 
 double root(double a, double b){

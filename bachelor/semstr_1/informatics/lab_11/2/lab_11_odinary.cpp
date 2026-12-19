@@ -116,6 +116,7 @@ struct List{
             int n;
             cin >> n;
             insert(index,n);
+            index++;
             
         }
     }
@@ -125,7 +126,7 @@ struct List{
         for (Odinary *i = head; i != nullptr ; i = i->next, j++)
             a[j] = i->key;
         for (int i = 0;i < s; i++){
-            int min = a[i], k;
+            int min = a[i], k = i;
             for (int j = i; j < s;j++){
                 if (a[j] <= min){
                     min = a[j];
@@ -176,7 +177,7 @@ struct List{
 int main(){
     List arr;
     arr.pushback(5);
-    arr.pushback(6);
+    arr.pushfront(6);
     arr.pushback(7);
     arr.print();
     arr.add_els(3, 2);

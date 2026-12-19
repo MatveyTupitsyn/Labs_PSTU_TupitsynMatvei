@@ -29,21 +29,21 @@ struct queue{
     }
 
 
-    queue(int size){
+    queue(int size){//создается очередь с заданным размером
         int n;
         for (int i = 0;i < size;i++){
             cin >> n;
             pushback(n);
         }
     }
-    void pop(){
+    void pop(){//удаляет спереди
         node *temp = head->next;
         delete head;
         head = temp;
         size--;
     }
     
-    void remove_elem(int k){
+    void remove_elem(int k){// удаление элемента с заданным значением
         if (size == 0){
             cout << "Очередь пуста" << endl;
             return;
@@ -74,6 +74,22 @@ struct queue{
 
         for (int i = 0; i < size - count;i++){
             pushback(head->key);
+            pop();
+        }
+    }
+
+    void print(){
+        node *temp = head;
+        while (temp != nullptr){
+            cout << temp->key << ' ';
+            temp = temp->next;
+        }
+        cout << endl;
+    }
+
+
+    ~queue(){
+        while (head != nullptr){
             pop();
         }
     }
