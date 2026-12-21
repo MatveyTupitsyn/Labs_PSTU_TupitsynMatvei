@@ -6,6 +6,8 @@ double f(double x){
     return exp(x) -  exp(-x) - 2;
 }
 
+
+
 double fi(double x){
     double h = 1e-6;
     return x -  (1/((f(x + h) - f(x - h))/(2.0 * h))) * f(x);

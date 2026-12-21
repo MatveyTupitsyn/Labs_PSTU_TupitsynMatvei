@@ -95,3 +95,14 @@ struct queue{
     }
 }; 
 
+int main(){
+    queue q(5);
+    q.print();
+    q.pop();
+    q.pushback(5);
+    q.add_elem(5, 2);
+    q.print();
+    q.remove_elem(5);
+    q.print();
+}
+
