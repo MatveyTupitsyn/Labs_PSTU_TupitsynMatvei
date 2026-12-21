@@ -1,3 +1,4 @@
+#include <clocale>
 #include <iostream>
 using namespace std;
 
@@ -120,29 +121,35 @@ struct List{
             
         }
     }
-    void sort(){//сортировка вставками
-        int j = 0, s = size;
-        int *a = new int[s];
-        for (Odinary *i = head; i != nullptr ; i = i->next, j++)
-            a[j] = i->key;
-        for (int i = 0;i < s; i++){
-            int min = a[i], k = i;
-            for (int j = i; j < s;j++){
-                if (a[j] <= min){
-                    min = a[j];
-                    k = j;
-                }
+    void sort() { // сортировка вставками с пошаговым выводом
+        if (size < 2) return;
+        int *a = new int[size];
+        int j = 0;
+        for (Odinary *p = head; p != nullptr; p = p->next, j++)
+            a[j] = p->key;
+
+        cout << "Пошаговая сортировка вставками (однонаправленный список):" << endl;
+        for (int i = 1; i < size; i++) {
+            int key = a[i];
+            int k = i - 1;
+            while (k >= 0 && a[k] > key) {
+                a[k + 1] = a[k];
+                k--;
             }
-            a[k] = a[i];
-            a[i] = min;
+            a[k + 1] = key;
+
+            cout << "Шаг " << i << " (вставка " << key << "): ";
+            for (int m = 0; m < size; m++)
+                cout << a[m] << ' ';
+            cout << endl;
         }
 
-        for (int i = 0; i < s; i++){
-            pushback(a[i]);
-            popfront();
-        }
+        Odinary *p = head;
+        for (int i = 0; i < size; i++, p = p->next)
+            p->key = a[i];
         delete[] a;
     }
+
     void deleter(int k, int index){ // удаляем k элементов, начиная с index+1
         Odinary *start = get(index), *end = start;
         if (start == nullptr){
@@ -175,6 +182,7 @@ struct List{
 
 
 int main(){
+    setlocale(LC_ALL,".UTF8");
     List arr;
     arr.pushback(5);
     arr.pushfront(6);
