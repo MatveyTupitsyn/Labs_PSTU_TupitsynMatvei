@@ -1,35 +1,35 @@
 #include <iostream>
 #include <cmath>
+#include <clocale>
 using namespace std;
 
 double f(double x){
     return exp(x) -  exp(-x) - 2;
 }
 
-
-
 double fi(double x){
-    double h = 1e-6;
-    return x -  (1/((f(x + h) - f(x - h))/(2.0 * h))) * f(x);
+    return logl(2 + exp(-x));
 }
 
 double root(double a, double b){
-    if (f(a) * f(b) > 0)
-        cout << "NO roots";
+    if (f(a) * f(b) > 0){
+        cout << "NO roots" << endl;
         return 67.67;
-    double q, eps = 0.0001;
-    if (fi(b) < 1 && fi(a) < 1)
-        q = fi(b);
+    }
+    double eps = 0.0001;
     int n = 0;
     double x1 = fi((a+b)/2);
     double x2 = fi(x1);
-    while (fabs(x2 - x1) <= ((1 - q)/q) * eps){
-        x1 = fi(x2);
-        x2 = f(x1);
+    while (fabs(x2 - x1) > eps && n < 1000){
+        n++;
+        cout << "Iteration №" << n << ": x = " << x2 << endl;
+        x1 = x2;
+        x2 = fi(x1);
     }
     return x2;
 }
 
 int main(){
-    cout << root(0,1.0);
+    setlocale(LC_ALL, ".UTF8");
+    cout << root(0.0,1.0);
 }
